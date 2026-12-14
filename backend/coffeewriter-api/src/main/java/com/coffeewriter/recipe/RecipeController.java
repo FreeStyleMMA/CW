@@ -3,7 +3,7 @@ package com.coffeewriter.recipe;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -28,26 +28,36 @@ public class RecipeController {
 	//=======================
 	//레시피 작성 로직.
 	@PostMapping("/write")  
-	public ResponseEntity<Void> recipeWrite(@RequestBody RecipeDTO request){
-		service.writeRecipe(request);
+	public ResponseEntity<Void> recipeWrite(
+			@RequestBody RecipeDTO request, Authentication authentication){
+		Long memberPk = Long.parseLong(authentication.getName());
+		
+		service.writeRecipe(request, memberPk);
+		
 		return ResponseEntity.ok().build();
 	}
 	
 	//=======================
 	//레시피 리스트(게시판)
-	@GetMapping("/getRecipes")
-	public ResponseEntity<List<RecipeDTO>> getRecipes(@RequestParam("memberId") String memberId ) {
-		List<RecipeDTO> recipeList = service.getAllRecipes(memberId);
+	@GetMapping("/getMyRecipes")
+	public ResponseEntity<List<RecipeDTO>> getMyRecipes(
+			Authentication authentication ) {
+		
+		Long memberPk = Long.parseLong(authentication.getName());
+
+		List<RecipeDTO> recipeList = service.getMyRecipes(memberPk);
 		return ResponseEntity.ok(recipeList);
 	}
 	
 	//=======================
 	//레시피 상세 조회 페이지
 	@GetMapping("/{id}")
-	public ResponseEntity<RecipeDTO> getRecipeDetail(
-			@PathVariable("id") Long id
+	public ResponseEntity<RecipeDTO> getMyRecipeDetail(
+			@PathVariable("id") Long id, Authentication authentication
 	) {
-		RecipeDTO recipeDetail = service.getRecipeDetail(id);
+		Long memberPk = Long.parseLong(authentication.getName());
+		
+		RecipeDTO recipeDetail = service.getMyRecipeDetail(id, memberPk);
 		return ResponseEntity.ok(recipeDetail);
 	}
 	
@@ -56,9 +66,11 @@ public class RecipeController {
 	@PutMapping("/{id}")
 	public ResponseEntity<RecipeDTO> updateRecipe(
 			@PathVariable("id") Long id, 
-			@RequestBody RecipeDTO recipeDTO
+			@RequestBody RecipeDTO recipeDTO,
+			Authentication authentication
 			){
-		RecipeDTO updateRecipe = service.updateRecipe(id,recipeDTO);
+		Long memberPk = Long.parseLong(authentication.getName());
+		RecipeDTO updateRecipe = service.updateRecipe(id,recipeDTO,memberPk);
 		return ResponseEntity.ok(updateRecipe);
 		
 	}
@@ -67,8 +79,10 @@ public class RecipeController {
 	//레시피 삭제
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> delete(
-			@PathVariable("id") Long id) {
-		service.delete(id);
+			@PathVariable("id") Long id,
+			Authentication authentication) {
+		Long memberPk = Long.parseLong(authentication.getName());
+		service.delete(id,memberPk);
 		return ResponseEntity.ok().build();
 		
 	}

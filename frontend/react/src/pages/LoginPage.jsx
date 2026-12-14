@@ -17,7 +17,6 @@ export default function LoginPage() {
 
     try {
       await login(memberId, password);
-
       navigate("/");
     } catch (error) {
       console.log("로그인 에러 발생", error);
@@ -50,6 +49,7 @@ export default function LoginPage() {
               value={memberId}
               onChange={(e) => setMemberId(e.target.value)}
               placeholder="아이디를 입력하세요"
+              
             />
           </div>
 

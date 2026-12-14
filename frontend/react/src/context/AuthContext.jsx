@@ -23,6 +23,7 @@ export function AuthProvider({ children }) {
       const response = await api.get("/api/auth");
 
       setUser(response.data ?? null);
+      
     } catch (error) {
      
       if (error.response?.status !== 401) {
@@ -54,7 +55,7 @@ export function AuthProvider({ children }) {
     });
 
       const loginUser = response.data;
-
+     
       if (loginUser) {
         setUser(loginUser);
       } else {

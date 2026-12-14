@@ -2,7 +2,6 @@ package com.coffeewriter.member;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
@@ -31,10 +30,7 @@ public class MemberService {
                 .role(Role.ROLE_USER)
                 .memberId(request.getMemberId())
                 .build();
-System.out.println("요청 이메일: "+request.getEmail());
-System.out.println("요청비번: "+request.getPassword());
-System.out.println("요청닉네임: "+request.getNickname());
-System.out.println("요청아이디: "+request.getMemberId());
+
         memberRepository.save(member);
     }
 }

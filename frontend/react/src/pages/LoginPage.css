@@ -1,10 +1,9 @@
+
 .login-page {
   min-height: 100vh;
-
   display: flex;
   justify-content: center;
   align-items: center;
-
   background: #f8f7f4;
 }
 
@@ -12,16 +11,14 @@
   width: 100%;
   max-width: 400px;
   padding: 40px;
+  box-sizing: border-box;
 }
 
 .login-logo {
   display: block;
-
   margin-bottom: 70px;
-
   color: #222;
   text-decoration: none;
-
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -33,7 +30,7 @@
 
 .login-header h1 {
   margin: 0;
-
+  color: #222;
   font-size: 36px;
   line-height: 1.1;
   letter-spacing: -0.04em;
@@ -41,7 +38,6 @@
 
 .login-header p {
   margin-top: 12px;
-
   color: #888;
   font-size: 14px;
 }
@@ -59,6 +55,7 @@
 }
 
 .form-group label {
+  color: #222;
   font-size: 13px;
   font-weight: 600;
 }
@@ -66,33 +63,51 @@
 .input-box {
   width: 100%;
   box-sizing: border-box;
-
   padding: 14px 15px;
 
   border: 1px solid #ddd;
   border-radius: 6px;
 
-  background: white;
+  background-color: #fff;
+  color: #222;
+  -webkit-text-fill-color: #222;
+  caret-color: #222;
 
+  font-family: inherit;
   font-size: 14px;
+  line-height: 1.5;
+
+  opacity: 1;
+  appearance: none;
 
   outline: none;
 }
 
+.input-box::placeholder {
+  color: #999;
+  opacity: 1;
+}
+
 .input-box:focus {
   border-color: #222;
+  color: #222;
+}
+
+.input-box:disabled {
+  background-color: #f5f5f5;
+  color: #777;
+  opacity: 1;
 }
 
 .login-button {
   margin-top: 8px;
-
   padding: 15px;
 
   border: none;
   border-radius: 6px;
 
   background: #222;
-  color: white;
+  color: #fff;
 
   font-size: 14px;
   font-weight: 600;

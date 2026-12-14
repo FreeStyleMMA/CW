@@ -65,6 +65,7 @@ const API_BASE_URL = `${
               value={memberId}
               onChange={(e) => setMemberId(e.target.value)}
               placeholder="아이디"
+              required
             />
           </div>
 
@@ -78,6 +79,9 @@ const API_BASE_URL = `${
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="비밀번호"
+              required
+              minLength={8}
+
             />
           </div>
 
@@ -90,6 +94,8 @@ const API_BASE_URL = `${
               value={nickname}
               onChange={(e) => setNickname(e.target.value)}
               placeholder="닉네임"
+              required
+
             />
           </div>
 
@@ -103,6 +109,8 @@ const API_BASE_URL = `${
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="이메일"
+              required
+
             />
           </div>
 

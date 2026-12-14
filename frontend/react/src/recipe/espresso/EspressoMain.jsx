@@ -5,12 +5,12 @@ import { Link } from "react-router-dom";
 
 import { getRecipes } from "../../api/RecipeApi";
 
-import { useAuth } from "../../context/AuthContext";
+// import { useAuth } from "../../context/AuthContext";
 
 
 export default function EspressoMain() {
 
-  const { user } = useAuth();
+  // const { user } = useAuth();
 
   const {
     data: recipes = [],
@@ -21,7 +21,7 @@ export default function EspressoMain() {
     queryKey: ["espressoRecords"],
 
     queryFn: () =>
-      getRecipes(user.memberId),
+      getRecipes(),
 
   });
 

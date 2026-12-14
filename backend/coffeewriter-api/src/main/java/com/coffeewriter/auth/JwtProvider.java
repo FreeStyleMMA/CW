@@ -41,7 +41,7 @@ public class JwtProvider {
         Date now = new Date();
 
         return Jwts.builder()
-                .subject(id.toString()) // 초기 개발 버전 토큰 정보에 memberId만\
+                .subject(id.toString()) 
                 .claim(nickname, now)
                 .claim(memberId, now)
                 .claim("role", role)
@@ -83,8 +83,8 @@ public class JwtProvider {
         }
     }
     
-    //JWT에서 memberId 추출
-    public String getMemberId(String token) {
+    //JWT에서 member의 pk Long Id 추출
+    public String getMemberPk(String token) {
 
         return Jwts.parser()
                 .verifyWith(key)                               
@@ -102,11 +102,11 @@ public class JwtProvider {
                 .parseSignedClaims(token)
                 .getPayload();
 
-        String memberId = claims.getSubject();
+        String memberPk = claims.getSubject();
         String role = claims.get("role", String.class);
 
         return new UsernamePasswordAuthenticationToken(
-                memberId,
+                memberPk,
                 null,
                 Collections.singletonList(
                         new SimpleGrantedAuthority("ROLE_" + role)

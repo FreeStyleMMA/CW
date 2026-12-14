@@ -10,7 +10,8 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
+import lombok.extern.slf4j.Slf4j;
+@Slf4j
 public class JwtFilter extends OncePerRequestFilter {
 
     private final JwtProvider jwtProvider;
@@ -26,10 +27,11 @@ public class JwtFilter extends OncePerRequestFilter {
             FilterChain filterChain
     ) throws ServletException, IOException {
 
-        String token = jwtProvider.resolveToken(request);
+        
 
       
         try {
+        	String token = jwtProvider.resolveToken(request);
             if (token != null && jwtProvider.validateToken(token)) {
                 Authentication authentication =
                         jwtProvider.getAuthentication(token);
@@ -40,6 +42,10 @@ public class JwtFilter extends OncePerRequestFilter {
             }
         } catch (Exception e) {
             SecurityContextHolder.clearContext();
+            
+            log.warn("JWT authentication failed: URI={}, reason={}",
+                    request.getRequestURI(),
+                    e.getClass().getSimpleName());
         }
 
    

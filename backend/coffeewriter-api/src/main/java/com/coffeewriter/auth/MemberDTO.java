@@ -13,8 +13,6 @@ import lombok.Setter;
 @AllArgsConstructor
 public class MemberDTO {
 
-    private Long id;
-
     private String memberId;
     
     private String email;

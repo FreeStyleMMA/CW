@@ -40,7 +40,6 @@ public class BeanController {
     @GetMapping
     public ResponseEntity<List<BeanDTO>> getBeans(
             @RequestParam(value = "keyword", required = false) String keyword) {
-
         if (keyword == null || keyword.isBlank()) {
             return ResponseEntity.ok(service.getBeans());
         }
@@ -52,7 +51,6 @@ public class BeanController {
     @GetMapping("/{id}")
     public ResponseEntity<BeanDTO> getBean(
             @PathVariable("id") Long id) {
-
         return ResponseEntity.ok(
                 service.getBean(id)
         );

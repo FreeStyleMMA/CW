@@ -14,7 +14,7 @@ const axiosConfig = {
 export const getRecipes = async (memberId) => {
 
   const response = await axios.get(
-    `${API_BASE_URL}/getRecipes`,
+    `${API_BASE_URL}/getMyRecipes`,
     {
       params: {
         memberId

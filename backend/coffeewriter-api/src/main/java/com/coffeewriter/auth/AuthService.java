@@ -35,6 +35,7 @@ public class AuthService {
         );
     }
     
+  
     public MemberDTO getMemberInfo(Long id) {
 
         Member member = memberRepository

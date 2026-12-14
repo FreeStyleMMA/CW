@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.coffeewriter.bean.Bean;
 import com.coffeewriter.bean.BeanRepository;
+import com.coffeewriter.exception.ResourceNotFoundException;
 import com.coffeewriter.member.Member;
 import com.coffeewriter.member.MemberRepository;
 
@@ -21,20 +22,20 @@ public class RecipeService {
     private final RecipeRepository recipeRepository;
     private final BeanRepository beanRepository;
     private final MemberRepository memberRepository;
-
-
     // ===========================
     // Recipe 작성
 
-    public void writeRecipe(RecipeDTO request) {
+    public void writeRecipe(RecipeDTO request, Long memberPk) {
 
-        // Member 조회
-        Member member = memberRepository.findByMemberId(
-                request.getMemberId()
+    	// MemberId 인증
+    	
+    	
+        // Member DB 조회
+        Member member = memberRepository.findById(
+               memberPk
         ).orElseThrow(() ->
                 new IllegalArgumentException(
-                        "회원을 찾을 수 없습니다. memberId="
-                        + request.getMemberId()
+                        "회원을 찾을 수 없습니다."                     
                 )
         );
 
@@ -67,7 +68,6 @@ public class RecipeService {
         Recipe recipe = Recipe.builder()
                 .createdAt(LocalDateTime.now())
 
-                // String memberId를 넣는 게 아니라
                 // Member Entity 자체를 넣음
                 .member(member)
 
@@ -82,7 +82,7 @@ public class RecipeService {
                 .ebr(request.getEbr())
                 .rating(request.getRating())
                 .note(request.getNote())
-                .build();
+                .build(); 
 
         recipeRepository.save(recipe);
     }
@@ -91,10 +91,10 @@ public class RecipeService {
     // ===========================
     // Recipe 목록 조회
 
-    public List<RecipeDTO> getAllRecipes(String memberId) {
+    public List<RecipeDTO> getMyRecipes(Long memberPk) {
 
         List<Recipe> recipes =
-                recipeRepository.findByMember_MemberId(memberId);
+                recipeRepository.findByMember_Id(memberPk);
 
         return recipes.stream()
                 .map(this::convertToDTO)
@@ -105,13 +105,14 @@ public class RecipeService {
     // ===========================
     // Recipe 상세 조회
 
-    public RecipeDTO getRecipeDetail(Long id) {
+    public RecipeDTO getMyRecipeDetail(Long id,Long memberPk) {
+    	
+    	
 
-        Recipe recipe = recipeRepository.findById(id)
+        Recipe recipe = recipeRepository.findByIdAndMember_Id(id,memberPk)
                 .orElseThrow(() ->
-                        new IllegalArgumentException(
-                                "해당 레시피를 찾을 수 없습니다. id="
-                                + id
+                        new ResourceNotFoundException(
+                                "해당 레시피를 찾을 수 없습니다."
                         )
                 );
 
@@ -124,13 +125,14 @@ public class RecipeService {
 
     public RecipeDTO updateRecipe(
             Long id,
-            RecipeDTO dto) {
+            RecipeDTO dto,
+            Long memberPk) {
 
-        Recipe recipe = recipeRepository.findById(id)
+        Recipe recipe = recipeRepository.findByIdAndMember_Id(id,memberPk)
                 .orElseThrow(() ->
-                        new IllegalArgumentException(
-                                "레시피를 찾지 못했습니다. id="
-                                + id
+                        new ResourceNotFoundException(
+                                "레시피를 찾지 못했습니다. "
+                               
                         )
                 );
 
@@ -148,7 +150,7 @@ public class RecipeService {
             Bean bean = beanRepository.findById(
                     dto.getBeanId()
             ).orElseThrow(() ->
-                    new IllegalArgumentException(
+                    new ResourceNotFoundException(
                             "Bean을 찾을 수 없습니다. beanId="
                             + dto.getBeanId()
                     )
@@ -183,15 +185,16 @@ public class RecipeService {
     // ===========================
     // Recipe 삭제
 
-    public void delete(Long id) {
+    public void delete(Long id, Long memberPk) {
 
-        if (!recipeRepository.existsById(id)) {
+    	
+        if (!recipeRepository.existsByIdAndMember_Id(id,memberPk)) {
 
-            throw new IllegalArgumentException(
-                    "존재하지 않는 레시피입니다. id=" + id
+            throw new ResourceNotFoundException(
+                    "게시물을 삭제할 수 없습니다!" 
             );
         }
-
+       
         recipeRepository.deleteById(id);
     }
 

@@ -34,10 +34,15 @@ public class DashboardService {
 
     public List<RecentRecipeResponse> getRecentRecords() {
 
-        return recipeRepository.findTop4ByOrderByCreatedAtDesc()
-                .stream()
-                .map(this::toResponse)
-                .toList();
+    	List<RecentRecipeResponse> response;
+    	
+    	response = recipeRepository.findTop4ByOrderByCreatedAtDesc()
+        .stream()
+        .map(this::toResponse)
+        .toList();
+    	return response;
+        
+        
     }
 
     private RecentRecipeResponse toResponse(Recipe recipe) {

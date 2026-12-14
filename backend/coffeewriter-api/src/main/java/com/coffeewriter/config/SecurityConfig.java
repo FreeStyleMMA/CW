@@ -2,6 +2,7 @@ package com.coffeewriter.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -29,24 +30,28 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Excepti
 	    .csrf(csrf -> csrf.disable())
         .cors(cors -> {})
 	    .authorizeHttpRequests(auth -> auth
-	        .requestMatchers(
-	        		"/api/auth",
-	        	    "/api/auth/**",
-	        	    "/api/members",
-	        	    "/api/members/**"
-	        ).permitAll()
-	
+    		
+	    	//countries와 roasteries 읽기 허용	
+			.requestMatchers(
+	    		HttpMethod.GET,
+	    		"/api/countries/**",
+	            "/api/roasteries/**"
+    		).permitAll()
+
+    		// recipe 이하는 로그인(권한이 있는)
 	        .requestMatchers(
 	            "/api/recipe/**"
 	        ).authenticated()
-	
+	        
+	        // Admin 관리 영역. 
 	        .requestMatchers(
 	            "/api/admin/**",
-	            "/countries/**",
-	            "/api/roastery/**"
+	            "/api/countries/**",
+	            "/api/roasteries/**"
 	        ).hasRole("ADMIN")
-	
-	        .anyRequest().permitAll()
+	        	       
+	      //기본 설정 모두 허용
+    		.anyRequest().permitAll()
 	        )
 
         .addFilterBefore(
