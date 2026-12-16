@@ -29,6 +29,13 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Excepti
 	http
 	    .csrf(csrf -> csrf.disable())
         .cors(cors -> {})
+        
+        // Spring Security의 X-Frame-Options 비활성화
+        .headers(headers -> headers
+            .frameOptions(frame -> frame.disable())
+            )
+
+        
 	    .authorizeHttpRequests(auth -> auth
     		
 	    	//countries와 roasteries 읽기 허용	
