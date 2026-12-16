@@ -20,8 +20,6 @@ public class MemberController {
     @PostMapping("/register")
     public ResponseEntity<Void> signup(
     	    @Valid@RequestBody SignupRequestDTO request){
-    	 System.out.println("회원가입 Controller 진입");
-    	    System.out.println("회원 ID: " + request.getMemberId());
         memberService.signup(request);
        
         return ResponseEntity.ok().build();

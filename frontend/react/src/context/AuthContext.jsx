@@ -86,7 +86,6 @@ export function AuthProvider({ children }) {
    */
   const isAuthenticated = Boolean(user);
 
- 
   const contextValue = useMemo(
     () => ({
       user,
