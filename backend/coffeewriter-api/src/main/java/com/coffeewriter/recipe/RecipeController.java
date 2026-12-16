@@ -27,7 +27,7 @@ public class RecipeController {
 	
 	//=======================
 	//레시피 작성 로직.
-	@PostMapping("/write")  
+	@PostMapping
 	public ResponseEntity<Void> recipeWrite(
 			@RequestBody RecipeDTO request, Authentication authentication){
 		Long memberPk = Long.parseLong(authentication.getName());
@@ -39,7 +39,7 @@ public class RecipeController {
 	
 	//=======================
 	//레시피 리스트(게시판)
-	@GetMapping("/getMyRecipes")
+	@GetMapping
 	public ResponseEntity<List<RecipeDTO>> getMyRecipes(
 			Authentication authentication ) {
 		

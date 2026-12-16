@@ -55,6 +55,6 @@ public class RecipeDTO {
 	private String note;
 	// Member
 	
-		private String memberId;//작성자id
+	private String memberId;//작성자id
 		
 }
