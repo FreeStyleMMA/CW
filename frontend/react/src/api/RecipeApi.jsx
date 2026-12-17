@@ -16,9 +16,6 @@ export const getRecipes = async (memberId) => {
   const response = await axios.get(
     `${API_BASE_URL}`,
     {
-      params: {
-        memberId
-      },
       ...axiosConfig
     }
   );
@@ -28,7 +25,7 @@ export const getRecipes = async (memberId) => {
 
 
 // Recipe 상세 조회
-export const getRecipe = async (id) => {
+export const getRecipe= async (id) => {
 
   const response = await axios.get(
     `${API_BASE_URL}/${id}`,
